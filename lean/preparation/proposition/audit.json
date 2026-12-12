@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The antecedent holds at fourteen and for cutoffs between integers above fourteen. It excludes each real cutoff below fourteen.",
+      "clause": "real-cutoff",
+      "conclusion": "For each admissible real cutoff, the full strict counting bound immediately follows the implication in the proposition as its consequent.",
+      "definitions": "Sun lists fourteen as the value of the starting cutoff for modulus six. The implication tests that lower bound in the ordered real numbers.",
+      "dependencies": "This clause uses the real type and its order from Mathlib. It depends on the explicit threshold in the source rather than a separate mathematical result.",
+      "hypotheses": "The sole hypothesis on the real cutoff is that it is at least fourteen. The Lean implication uses the weak comparison required by the source.",
+      "nonvacuity": "The real number fourteen satisfies the antecedent and is an actual instance of the universal statement.",
+      "quantifiers": "The conjecture applies to every real cutoff satisfying the paper’s threshold for modulus six. The outer universal binder ranges over the reals.",
+      "scope_and_credit": "Page eight of Zhi-Wei Sun’s thirteenth arXiv version explicitly places modulus six in Conjecture One dot Two and records the threshold.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint one is considered by the filter and zero is outside the interval. The integer at the upper endpoint enters the interval when the real cutoff equals it.",
+      "clause": "positive-integer-counting-domain",
+      "conclusion": "Filtering the closed interval supplies exactly one potential entry per positive integer at most the cutoff. Its filtered cardinality is the source set cardinality.",
+      "definitions": "The natural floor is the greatest natural at most the cutoff in this nonnegative range. The closed natural interval from one to that floor is the Lean enumeration of the source domain.",
+      "dependencies": "The set interpretation uses Mathlib’s natural floor, closed natural interval and finite set filtering. Each natural in that interval represents a unique positive integer.",
+      "hypotheses": "A cutoff of at least fourteen is nonnegative. For a positive integer, being at most that real cutoff is equivalent to being at most its natural floor.",
+      "nonvacuity": "At the initial cutoff the interval contains every natural from one to fourteen. Seven is an eligible entry and passes the divisibility test.",
+      "quantifiers": "At each admissible real cutoff, the set comprehension ranges over positive integers up to that cutoff and counts the members passing the divisibility test.",
+      "scope_and_credit": "Sun’s positive integer convention on page two supplies the summation domain used again in the counting set on page eight. The finite interval expresses that convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One has zero prime factors, so its difference is one and fails divisibility by six. Four has two prime factors with multiplicity, since its factorization has two copies of two.",
+      "clause": "prime-factor-count-and-divisibility",
+      "conclusion": "The filter keeps a candidate exactly when six divides its integer difference from its prime factor count, which is Sun’s selection criterion.",
+      "definitions": "ArithmeticFunction.cardFactors takes a natural number and counts prime factors with multiplicity. Both terms are cast to integers before subtraction, with six an integer divisor.",
+      "dependencies": "The filter relies on Mathlib’s natural factor count, the coercions to integers and decidable integer divisibility. The binder annotation fixes the natural input shown in the old CI diagnostic.",
+      "hypotheses": "The interval excludes zero and admits only positive candidates. The explicit natural binder gives cardFactors its required argument type.",
+      "nonvacuity": "Seven has one prime factor and gives difference six. It passes the filter at every admissible cutoff.",
+      "quantifiers": "The filter checks the divisibility condition for each candidate natural in the interval determined by the universally quantified real cutoff.",
+      "scope_and_credit": "Sun defines capital omega with multiplicity on page one and uses it in his divisibility condition on page eight. Credit for the conjectural inequality belongs to Sun.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality would fail the strict comparison. Between consecutive integers the count stays constant while the real share on the left increases with the cutoff.",
+      "clause": "strict-real-bound",
+      "conclusion": "Putting the real share on the left of the strict less-than symbol is equivalent to placing the count on the left of the strict greater-than symbol in the manuscript.",
+      "definitions": "The finite set cardinality is a natural number cast to the reals. The division by six is real division and uses the original real cutoff.",
+      "dependencies": "The comparison uses finite set cardinality, its natural-to-real coercion, and division and order on the reals. It has no dependence on an imported proof of the conjecture.",
+      "hypotheses": "This comparison inherits the lower bound of fourteen and the membership conditions in the preceding clauses. It adds no arithmetic assumption on the cutoff.",
+      "nonvacuity": "At the initial cutoff the selected members are seven, thirteen and fourteen. Their count of three exceeds fourteen divided by six, giving an instance of the comparison.",
+      "quantifiers": "The strict comparison is required separately for every real cutoff at least fourteen, with the same cutoff in the interval and in the divided expression.",
+      "scope_and_credit": "The direction and denominator are those of the modulus-six case in Sun’s conjecture. The paper records computational motivation and leaves the upper endpoint for that computation unspecified.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9bff3ba4250c0c59939a1b968a2c37bb3ba4a43dbe554df0a3a7a0332e12cab",
+  "repository": "lean4human/L4H-20261212-031331-8A30-SunOmegaCongruenceCountExceedsOneSixth",
+  "reviewer_operation": "site-review-lIzZUc17KdgRFk4ns2ttv33en32pMkGJaO0WAJslRyA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Zhi-Wei Sun’s Conjecture One dot Two on page eight explicitly includes modulus six and gives fourteen as its starting cutoff. Pages one and two supply the factor count with multiplicity and the positive-integer convention. The statement combines the universal real cutoff, closed counting domain, integer divisibility by six and a strict real bound. The frozen target expresses each of these conditions and uses the same real cutoff in the count and its comparison. The replacement adds a natural-type annotation to the same selection predicate in response to the recorded argument-type error.",
+  "source_digest": "283eb59c59b90a1b2d0e81e4435ab767e82f5c1a9e25564ee42a7695ac46a9cc",
+  "target_id": "proposition"
+}
