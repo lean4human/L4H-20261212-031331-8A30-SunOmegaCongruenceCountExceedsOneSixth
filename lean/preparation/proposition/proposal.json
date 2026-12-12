@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Determine whether the following inequality holds for every real number $x\\ge 14$.",
+      "id": "real-cutoff",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 14 ≤ x →\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 6\\mid k-\\Omega(k)\\}>\\frac{x}{6}.\n$$",
+      "id": "positive-integer-counting-domain",
+      "lean_fragment": "    let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $\\Omega(k)$ is the total number of prime factors of $k$ counted with multiplicity, with $\\Omega(1)=0$. Divisibility is in $\\mathbb{Z}$.",
+      "id": "prime-factor-count-and-divisibility",
+      "lean_fragment": "      (fun (k : ℕ) => (6 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))\n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\#\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 6\\mid k-\\Omega(k)\\}>\\frac{x}{6}.\n$$",
+      "id": "strict-real-bound",
+      "lean_fragment": "    x / 6 < (qualifying.card : ℝ)\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a95a4bc54a20154293c47b0e280ed89e890a5dae",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the count by a finite set of positive integers up to the real cutoff. It counts prime factors with multiplicity, tests divisibility of the integer difference by six, and compares the cardinality with one sixth of the real cutoff.",
+      "credit": "Zhi-Wei Sun explicitly proposed the modulus-six case and its cutoff of fourteen on page eight of the thirteenth arXiv version of On a Pair of Zeta Functions. He describes the conjecture as based on computation.",
+      "motivation": "Sun asks whether the proportion suggested by dividing the cutoff by six is always strictly exceeded by the count of positive integers congruent to their total number of prime factors modulo six, for every real cutoff from fourteen onward.",
+      "statement": "Determine whether the following inequality holds for every real number $x\\ge 14$.\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 6\\mid k-\\Omega(k)\\}>\\frac{x}{6}.\n$$",
+      "title": "Sun’s strict counting bound for congruence with prime factor counts modulo six"
+    },
+    "zh": {
+      "contribution": "形式化用有限集合枚举不超过截点的正整数，按重数统计素因子，在整数中检验两者之差是否可被六整除，并将集合基数与实数截点的六分之一作严格比较。",
+      "credit": "孙智伟在《一对泽塔函数》的作者第十三版第八页明确列出模六情形及起点十四，并说明猜想基于计算。",
+      "motivation": "孙智伟考察从十四起的每个实数截点。原问题问，不超过截点且与自身素因子总数模六同余的正整数个数，是否始终严格超过截点的六分之一。",
+      "statement": "判断以下不等式是否对每个实数 $x\\ge 14$ 成立。\n\n$$\n\\#\\{k\\in\\mathbb{Z}_{>0} : k\\le x,\\ 6\\mid k-\\Omega(k)\\}>\\frac{x}{6}.\n$$",
+      "title": "孙智伟关于整数与素因子总数模六同余的严格计数下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031331-8A30-SunOmegaCongruenceCountExceedsOneSixth",
+  "review_scope": {
+    "boundary_cases": "The quantifier includes fourteen and permits noninteger cutoffs. The closed interval includes an integral upper endpoint, and the strict inequality excludes equality.",
+    "correspondence": {
+      "conclusion": "The number of qualifying positive integers is strictly larger than one sixth of the real cutoff.",
+      "correspondence": "Taking the natural floor enumerates the positive integers at most the cutoff. Integer casts precede subtraction and the filtered natural cardinality is cast to the reals before comparison.",
+      "definitions": "Capital omega counts prime factors with multiplicity. The count at one is zero, and the divisibility test is in the integers.",
+      "hypotheses": "The cutoff is any real number at least fourteen. Membership additionally requires a positive integer at most that cutoff and divisibility of its difference from the factor count by six.",
+      "reviewer": "site-review-lIzZUc17KdgRFk4ns2ttv33en32pMkGJaO0WAJslRyA",
+      "scope": "Sun explicitly lists modulus six with its own cutoff in the conjecture. This source review covers that independently testable assertion.",
+      "source_statement": "Page eight of Zhi-Wei Sun’s thirteenth arXiv version explicitly includes modulus six and sets its starting cutoff at fourteen."
+    },
+    "dependencies": "The target imports Mathlib for the natural floor, finite set operations, the factor count, and integer divisibility. The source supplies the modulus, cutoff and strict direction.",
+    "domains": "The cutoff and bound are real, the finite enumeration and prime factor count are natural, and subtraction and divisibility for the congruence are integral.",
+    "nonvacuity": "Fourteen satisfies the antecedent, and seven, thirteen and fourteen are selected by the filter at fourteen.",
+    "preparer": "site-publication-a95a4bc54a20154293c47b0e280ed89e890a5dae",
+    "reviewer": "site-review-lIzZUc17KdgRFk4ns2ttv33en32pMkGJaO0WAJslRyA",
+    "source_sha256": "283eb59c59b90a1b2d0e81e4435ab767e82f5c1a9e25564ee42a7695ac46a9cc",
+    "target_digest": "5bcb54f02e9ee600079b87921e2f893b746f62b48bf1f628362a5f457a14ba2c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Page eight, Conjecture One dot Two in the author’s thirteenth arXiv version of On a Pair of Zeta Functions, the case of modulus six.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed the bound on the basis of computation and gave fourteen as the starting cutoff. The cited version leaves the upper endpoint of that computation unspecified for modulus six.",
+    "revision": "a95a4bc54a20154293c47b0e280ed89e890a5dae",
+    "sha256": "283eb59c59b90a1b2d0e81e4435ab767e82f5c1a9e25564ee42a7695ac46a9cc"
+  },
+  "source_digest": "283eb59c59b90a1b2d0e81e4435ab767e82f5c1a9e25564ee42a7695ac46a9cc",
+  "sources": {
+    "README.md": {
+      "sha256": "283eb59c59b90a1b2d0e81e4435ab767e82f5c1a9e25564ee42a7695ac46a9cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℝ, 14 ≤ x →\n    let qualifying := (Finset.Icc (1 : ℕ) ⌊x⌋₊).filter\n      (fun (k : ℕ) => (6 : ℤ) ∣ (k : ℤ) - (ArithmeticFunction.cardFactors k : ℤ))\n    x / 6 < (qualifying.card : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "5bcb54f02e9ee600079b87921e2f893b746f62b48bf1f628362a5f457a14ba2c"
+  },
+  "target_id": "proposition"
+}
