@@ -24,6 +24,30 @@
           "value": "本题检验从十四起的每个实数截点上，与自身素因子总数模六同余的正整数个数是否都严格超过截点的六分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The interval includes an integer equal to the cutoff. At a nonintegral cutoff it ends at the floor, while the real cutoff still appears in the bound. The index one is admitted as a candidate and its factor count is zero.",
+        "correspondence": {
+          "conclusion": "The number of qualifying positive integers through the cutoff strictly exceeds the real cutoff divided by six.",
+          "correspondence": "The inclusive natural interval ending at the natural floor supplies the candidates. The integer-valued filter implements the congruence, and the real-valued comparison uses their finite cardinality and the original cutoff.",
+          "definitions": "The index ranges over positive integers. The large Omega counts prime factors with multiplicity. The predicate expresses congruence modulo six by divisibility of the integer difference.",
+          "hypotheses": "Every real cutoff at least fourteen is in scope. The lower endpoint is included and this case requires no further arithmetic hypothesis.",
+          "reviewer": "site-review-SayWv69OojystVn5tGe5YDRK5VMQMyZtQs0G25KvnMk",
+          "scope": "The target is the fixed modulus six instance expressly listed on page eight with threshold fourteen. The other displayed moduli carry their own thresholds, and modulus four has the opposite comparison.",
+          "source_statement": "On page eight Sun conjectures a strict lower bound for each listed modulus in the second part of Conjecture One dot Two. His list specifies fourteen as the cutoff for modulus six."
+        },
+        "dependencies": "The frozen file imports Mathlib and uses its natural floor, finite interval, integer divisibility and prime factor count. The statement has no external theorem dependency.",
+        "domains": "The cutoff and final comparison are real. The finite interval ranges over positive naturals up to the floor. Divisibility and subtraction take place in the integers.",
+        "evidence": {
+          "audit_sha256": "ad5d2fe76a41f6bf34c08eaaccedd6b399f44c7b3ab901f637487d6dcf305212",
+          "owner_pull_request": 1,
+          "proposal_sha256": "eb5a4f6cd3aae19616d42937a06b38598f09a8acc539441e4bec02fa7ba3dc48"
+        },
+        "nonvacuity": "Fourteen is a real cutoff satisfying the premise. Exactly seven, thirteen and fourteen qualify at that cutoff, giving a concrete check of the endpoint and comparison.",
+        "preparer": "site-publication-182ba8186d933af100f8f7a737a1ab09c2b1719f",
+        "reviewer": "site-review-SayWv69OojystVn5tGe5YDRK5VMQMyZtQs0G25KvnMk",
+        "source_sha256": "4af0d2bfdd7cbd3e40d3a9758226ea981eb3f8ef3d24af56a3a0c34ac6c1075a",
+        "target_digest": "029cd1c9cb1e4d49fa5a9305f06c47d67712a2248fcae0290a7512a807ff90cc"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "182ba8186d933af100f8f7a737a1ab09c2b1719f",
         "sha256": "4af0d2bfdd7cbd3e40d3a9758226ea981eb3f8ef3d24af56a3a0c34ac6c1075a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "029cd1c9cb1e4d49fa5a9305f06c47d67712a2248fcae0290a7512a807ff90cc"
     }
   }
