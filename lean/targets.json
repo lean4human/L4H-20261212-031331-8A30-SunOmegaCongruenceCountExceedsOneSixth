@@ -24,6 +24,30 @@
           "value": "本题检验从十四起的每个实数截点上，与自身素因子总数模六同余的正整数个数是否都严格超过截点的六分之一。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifier includes fourteen and permits noninteger cutoffs. The closed interval includes an integral upper endpoint, and the strict inequality excludes equality.",
+        "correspondence": {
+          "conclusion": "The number of qualifying positive integers is strictly larger than one sixth of the real cutoff.",
+          "correspondence": "Taking the natural floor enumerates the positive integers at most the cutoff. Integer casts precede subtraction and the filtered natural cardinality is cast to the reals before comparison.",
+          "definitions": "Capital omega counts prime factors with multiplicity. The count at one is zero, and the divisibility test is in the integers.",
+          "hypotheses": "The cutoff is any real number at least fourteen. Membership additionally requires a positive integer at most that cutoff and divisibility of its difference from the factor count by six.",
+          "reviewer": "site-review-lIzZUc17KdgRFk4ns2ttv33en32pMkGJaO0WAJslRyA",
+          "scope": "Sun explicitly lists modulus six with its own cutoff in the conjecture. This source review covers that independently testable assertion.",
+          "source_statement": "Page eight of Zhi-Wei Sun’s thirteenth arXiv version explicitly includes modulus six and sets its starting cutoff at fourteen."
+        },
+        "dependencies": "The target imports Mathlib for the natural floor, finite set operations, the factor count, and integer divisibility. The source supplies the modulus, cutoff and strict direction.",
+        "domains": "The cutoff and bound are real, the finite enumeration and prime factor count are natural, and subtraction and divisibility for the congruence are integral.",
+        "evidence": {
+          "audit_sha256": "269e6d9893aee8ca37183280c265dea08e09d5c772296e491cb0afb5d4536159",
+          "owner_pull_request": 2,
+          "proposal_sha256": "a9bff3ba4250c0c59939a1b968a2c37bb3ba4a43dbe554df0a3a7a0332e12cab"
+        },
+        "nonvacuity": "Fourteen satisfies the antecedent, and seven, thirteen and fourteen are selected by the filter at fourteen.",
+        "preparer": "site-publication-a95a4bc54a20154293c47b0e280ed89e890a5dae",
+        "reviewer": "site-review-lIzZUc17KdgRFk4ns2ttv33en32pMkGJaO0WAJslRyA",
+        "source_sha256": "283eb59c59b90a1b2d0e81e4435ab767e82f5c1a9e25564ee42a7695ac46a9cc",
+        "target_digest": "5bcb54f02e9ee600079b87921e2f893b746f62b48bf1f628362a5f457a14ba2c"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "a95a4bc54a20154293c47b0e280ed89e890a5dae",
         "sha256": "283eb59c59b90a1b2d0e81e4435ab767e82f5c1a9e25564ee42a7695ac46a9cc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5bcb54f02e9ee600079b87921e2f893b746f62b48bf1f628362a5f457a14ba2c"
     }
   }
