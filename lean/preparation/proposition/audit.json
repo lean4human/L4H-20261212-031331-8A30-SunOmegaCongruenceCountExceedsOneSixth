@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both fourteen and fourteen and one half satisfy the premise. They give the same integer candidate interval and different real comparison values.",
+      "clause": "real-cutoff",
+      "conclusion": "Each admissible cutoff has its own strict comparison of the qualifying count with one sixth of that real cutoff.",
+      "definitions": "The variable denotes the real endpoint used both to decide which positive integers enter the count and to form the fractional bound.",
+      "dependencies": "The real order and natural floor used after the quantifier are supplied by Mathlib.",
+      "hypotheses": "The explicit table gives fourteen for modulus six. The weak inequality in the Lean antecedent includes the endpoint.",
+      "nonvacuity": "The cutoff fourteen witnesses satisfiability of the premise and yields an inhabited natural interval starting at one.",
+      "quantifiers": "Sun says for all cutoffs from the stated threshold. Lean quantifies over every real number and places the threshold in the antecedent.",
+      "scope_and_credit": "The exact threshold comes from Sun’s page eight list of cutoffs for Conjecture One dot Two, in the entry for modulus six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower end excludes zero and includes one. The upper end includes the integer cutoff when integral and includes only integers through the floor otherwise.",
+      "clause": "positive-integer-counting-domain",
+      "conclusion": "Filtering the interval produces exactly the finite set of eligible integers whose cardinality is used in the final comparison.",
+      "definitions": "A positive integer is at most a real cutoff precisely when it belongs to the inclusive natural interval from one to its natural floor, since the cutoff here is positive.",
+      "dependencies": "Mathlib supplies the natural floor, the inclusive finite interval and its filter. The interval construction introduces no arbitrary witness.",
+      "hypotheses": "The cutoff is at least fourteen, so the natural floor agrees with the ordinary floor and is at least fourteen.",
+      "nonvacuity": "At fourteen the interval consists of the integers one through fourteen, providing a nonempty candidate set before filtering.",
+      "quantifiers": "For each fixed real cutoff satisfying the antecedent, the finite interval contains each admissible positive integer exactly once.",
+      "scope_and_credit": "Sun’s positive-integer convention appears on pages two and three. The upper constraint on the counted integers occurs in the page eight display.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One has zero prime factors and fails the divisibility test because the resulting difference is one. Fourteen has two prime factors and its difference is twelve.",
+      "clause": "prime-factor-count-and-divisibility",
+      "conclusion": "An index qualifies exactly if its difference from its total prime-factor count is divisible by six, which expresses the required congruence.",
+      "definitions": "ArithmeticFunction.cardFactors counts the prime factors with repetition. The displayed divisor is six, and both terms of the difference are cast to integers.",
+      "dependencies": "The factor count and integer divisibility are standard Mathlib definitions. Integer subtraction expresses the difference appearing in the source.",
+      "hypotheses": "The predicate is evaluated only on the positive integers in the interval. Prime-factor multiplicity and integer divisibility specify its meaning without adding a premise.",
+      "nonvacuity": "Seven has one prime factor and its difference is six, so the filter accepts it at every cutoff in scope.",
+      "quantifiers": "The filter tests the congruence separately for every positive integer in the candidate interval belonging to each real cutoff.",
+      "scope_and_credit": "Sun defines the large Omega with multiplicity in the abstract and page two. His page eight formula uses that function in the divisibility condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality would fail the strict comparison. At fourteen and one half the count remains three and the real bound is twenty-nine twelfths.",
+      "clause": "strict-real-bound",
+      "conclusion": "The inequality with the fraction on the left and the cardinality on the right is the same strict comparison as the source display.",
+      "definitions": "Lean casts the finite cardinality to the reals and divides the original real cutoff by six. The strict order places the fraction below the count.",
+      "dependencies": "The finite cardinality, real cast, real division and strict order are supplied by Mathlib. The comparison requires no rounding of the fraction.",
+      "hypotheses": "The only global restriction on the real cutoff is the inclusive threshold fourteen. The count is computed with the separately verified modulo six predicate.",
+      "nonvacuity": "At fourteen the three qualifying integers give cardinality three, which strictly exceeds seven thirds, the bound at that endpoint.",
+      "quantifiers": "The comparison applies pointwise to the cardinality at every real cutoff from fourteen onward, including all noninteger cutoffs in that range.",
+      "scope_and_credit": "The greater-than direction is stated by Sun for the list that includes modulus six. The less-than clause for modulus four belongs to a separate case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "eb5a4f6cd3aae19616d42937a06b38598f09a8acc539441e4bec02fa7ba3dc48",
+  "repository": "lean4human/L4H-20261212-031331-8A30-SunOmegaCongruenceCountExceedsOneSixth",
+  "reviewer_operation": "site-review-SayWv69OojystVn5tGe5YDRK5VMQMyZtQs0G25KvnMk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The definition of the total prime-factor count appears in Sun’s abstract and on page two. Page eight explicitly lists modulus six under the strict lower bound and supplies fourteen as its starting cutoff. The four clauses account for every real cutoff from that endpoint, the positive integer candidates up to the cutoff, the exact divisibility filter and the strict real cardinality bound. The other moduli, the preceding eventual question and the conjectural sign changes for modulus nineteen each have distinct source scope.",
+  "source_digest": "4af0d2bfdd7cbd3e40d3a9758226ea981eb3f8ef3d24af56a3a0c34ac6c1075a",
+  "target_id": "proposition"
+}
