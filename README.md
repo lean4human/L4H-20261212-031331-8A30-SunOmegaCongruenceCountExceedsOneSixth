@@ -16,6 +16,24 @@ Zhi-Wei Sun, On a Pair of Zeta Functions, author’s thirteenth arXiv version, 2
 
 Here $\Omega(k)$ is the total number of prime factors of $k$ counted with multiplicity, with $\Omega(1)=0$. Divisibility is in $\mathbb{Z}$.
 
+## Source attribution
+
+Authors: Zhi-Wei Sun
+
+Location: Page eight, Conjecture One dot Two in the author’s thirteenth arXiv version of On a Pair of Zeta Functions, the case of modulus six.
+
+Zhi-Wei Sun proposed the bound on the basis of computation and gave fourteen as the starting cutoff. The cited version leaves the upper endpoint of that computation unspecified for modulus six.
+
+Previous manuscript commit: `182ba8186d933af100f8f7a737a1ab09c2b1719f`
+
+## 中文题面
+
+判断以下不等式是否对每个实数 $x\ge 14$ 成立。
+
+$$
+\#\{k\in\mathbb{Z}_{>0} : k\le x,\ 6\mid k-\Omega(k)\}>\frac{x}{6}.
+$$
+
 [Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
 # Lean4Human Proof Workspace
