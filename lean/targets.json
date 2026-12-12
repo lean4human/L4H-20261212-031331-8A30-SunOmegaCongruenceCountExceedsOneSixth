@@ -31,11 +31,11 @@
         "locator": "Page eight, Conjecture One dot Two in the author’s thirteenth arXiv version of On a Pair of Zeta Functions, the case of modulus six.",
         "path": "README.md",
         "prior_credit": "Zhi-Wei Sun proposed the bound on the basis of computation and gave fourteen as the starting cutoff. The cited version leaves the upper endpoint of that computation unspecified for modulus six.",
-        "revision": "182ba8186d933af100f8f7a737a1ab09c2b1719f",
-        "sha256": "4af0d2bfdd7cbd3e40d3a9758226ea981eb3f8ef3d24af56a3a0c34ac6c1075a"
+        "revision": "a95a4bc54a20154293c47b0e280ed89e890a5dae",
+        "sha256": "283eb59c59b90a1b2d0e81e4435ab767e82f5c1a9e25564ee42a7695ac46a9cc"
       },
       "state": "preparing",
-      "target_digest": "029cd1c9cb1e4d49fa5a9305f06c47d67712a2248fcae0290a7512a807ff90cc"
+      "target_digest": "5bcb54f02e9ee600079b87921e2f893b746f62b48bf1f628362a5f457a14ba2c"
     }
   }
 }
