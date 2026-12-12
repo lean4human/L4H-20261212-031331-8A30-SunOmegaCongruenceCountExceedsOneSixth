@@ -1,3 +1,23 @@
+# Sun’s strict counting bound for congruence with prime factor counts modulo six
+
+## Original statement
+
+Determine whether the following inequality holds for every real number $x\ge 14$.
+
+$$
+\#\{k\in\mathbb{Z}_{>0} : k\le x,\ 6\mid k-\Omega(k)\}>\frac{x}{6}.
+$$
+
+## Source or original work
+
+Zhi-Wei Sun, On a Pair of Zeta Functions, author’s thirteenth arXiv version, 20 October 2016. Page eight, Conjecture One dot Two, the case of modulus six.
+
+## Definitions and assumptions
+
+Here $\Omega(k)$ is the total number of prime factors of $k$ counted with multiplicity, with $\Omega(1)=0$. Divisibility is in $\mathbb{Z}$.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
